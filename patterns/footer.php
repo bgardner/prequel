@@ -13,9 +13,8 @@
 		<!-- wp:paragraph -->
 		<p><?php
 			printf(
-				/* translators: 1: Copyright year, 2: Site name. */
-				esc_html__( '© %1$s %2$s', 'prequel' ),
-				esc_html( wp_date( 'Y' ) ),
+				/* translators: %s: Site name. */
+				esc_html__( '© %s', 'prequel' ),
 				esc_html( get_bloginfo( 'name' ) )
 			);
 		?></p>
