@@ -13,14 +13,14 @@ All theme files are served as they exist in the directory. There is no build pro
 - `patterns/*.php` — Reusable block markup and translatable content.
 - `theme.json` — Design tokens, global settings, and block and element styles.
 - `style.css` — Theme metadata and CSS that cannot be appropriately expressed in `theme.json`.
-- `functions.php` — Theme initialization, stylesheet registration, and removal of core block patterns.
+- `functions.php` — Theme initialization, stylesheet loading, and removal of core block patterns.
 - `readme.txt` — WordPress.org documentation, changelog, and licensing.
 
 ## Progressive discovery
 
 Read only what the current task requires.
 
-- **Designing or styling:** Read `theme.json` first.
+- **Designing or styling:** Read `theme.json` and the Design tokens section first.
 - **Building templates:** Read the relevant template and its referenced patterns and template parts.
 - **Creating patterns:** Review existing patterns for structural, formatting, and localization conventions.
 - **Adding functionality:** Read `functions.php` and determine whether native WordPress functionality already addresses the requirement.
@@ -29,10 +29,50 @@ Read only what the current task requires.
 
 - **WordPress first.** Use native blocks, patterns, templates, template parts, and Global Styles. Preserve compatibility with the Site Editor.
 - **`theme.json` comes first.** Prefer native settings and styles over custom CSS. Use scoped CSS when native properties cannot express the intended behavior.
-- **Design with tokens.** Reference existing color, typography, and spacing presets rather than repeating literal values. Component-level values are acceptable when appropriate. Treat `theme.json` as the source of truth.
+- **Design with tokens.** Reference existing color, typography, and spacing presets rather than repeating literal values. Treat `theme.json` as the source of truth. See Design tokens for naming and usage rules.
 - **Keep the architecture lightweight.** Prequel has no bundled fonts, JavaScript, frameworks, custom blocks, external dependencies, or build tools. Introduce complexity only when justified.
 - **Preserve intentional normalization.** Some declarations explicitly override WordPress core defaults. Do not remove apparently redundant styles without verifying their effect.
 - **Maintain editor and frontend parity.** Changes should work consistently in both environments.
+
+## Design tokens
+
+`theme.json` defines the values. These rules define how to use and extend them.
+
+### Color
+
+- `base` — page background.
+- `contrast` — primary text and foreground.
+- `accent` — interactive elements: links, buttons, focus indicators.
+
+Slugs name roles, not values. A dark palette swaps the values; the slugs stay the same.
+
+Components derive secondary colors from `currentColor` (borders, rules, the inline code background) so they adapt to any palette or section color. Prefer this to adding neutral tokens.
+
+### Typography
+
+- `system-font` — body and headings. `monospace` — code.
+- Font sizes run `x-small` (14px) to `xxx-large` (48px). Sizes from `medium` up are fluid between the content and wide widths.
+- Headings map to sizes in `styles.elements`. `xxx-large` is the display size, above `h1`.
+
+### Spacing
+
+- Slugs name the maximum value in pixels: `10`, `20`, `30`, `40`, `60`, `80`, `100`.
+- `10` and `20` are fixed. Larger steps scale with `clamp()`.
+- New steps follow the same naming. A step between `40` and `60` is `50`.
+
+### Layout
+
+`contentSize` (640px) and `wideSize` (1280px) are also the minimum and maximum viewport widths for fluid typography. Change them together.
+
+### Literal values
+
+- Layout spacing (margins, padding, gaps between blocks) uses spacing presets.
+- Component internals (button and input padding) may use literal pixel values.
+- Write zero as `0`, without a unit.
+
+### Focus
+
+`:focus-visible`, 2px solid `accent`, offset 2px, on every interactive element.
 
 ## Templates and patterns
 
@@ -69,7 +109,7 @@ When creating a new theme from Prequel:
 
 1. Rename the theme directory and update the metadata in `style.css`.
 2. Replace the text domain, PHP function prefixes, stylesheet handle, pattern namespace, and corresponding references.
-3. Establish the new design system in `theme.json` before styling individual compositions.
+3. Establish the new design system in `theme.json` and update the Design tokens section to match, before styling individual compositions.
 4. Adapt templates and patterns to the project's creative and functional requirements.
 5. Update the screenshot, documentation, attribution, and this file.
 6. Preserve applicable copyright notices and GPL licensing obligations.
