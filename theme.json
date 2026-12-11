@@ -9,19 +9,19 @@
 			"defaultPalette": false,
 			"palette": [
 				{
-					"color": "#0000ff",
-					"name": "Accent",
-					"slug": "accent"
+					"color": "#ffffff",
+					"name": "Base",
+					"slug": "base"
 				},
 				{
 					"color": "#000000",
-					"name": "Black",
-					"slug": "black"
+					"name": "Contrast",
+					"slug": "contrast"
 				},
 				{
-					"color": "#ffffff",
-					"name": "White",
-					"slug": "white"
+					"color": "#0000ff",
+					"name": "Accent",
+					"slug": "accent"
 				}
 			]
 		},
@@ -251,8 +251,8 @@
 			}
 		},
 		"color": {
-			"background": "var(--wp--preset--color--white)",
-			"text": "var(--wp--preset--color--black)"
+			"background": "var(--wp--preset--color--base)",
+			"text": "var(--wp--preset--color--contrast)"
 		},
 		"css": "body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }",
 		"elements": {
@@ -265,7 +265,7 @@
 				},
 				"color": {
 					"background": "var(--wp--preset--color--accent)",
-					"text": "var(--wp--preset--color--white)"
+					"text": "var(--wp--preset--color--base)"
 				},
 				"spacing": {
 					"padding": {
