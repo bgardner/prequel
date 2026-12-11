@@ -302,7 +302,7 @@
 			"caption": {
 				"spacing": {
 					"margin": {
-						"top": "10px",
+						"top": "var(--wp--preset--spacing--10)",
 						"bottom": "0"
 					}
 				},
