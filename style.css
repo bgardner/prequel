@@ -19,7 +19,7 @@ Tags: block-patterns, custom-colors, custom-logo, editor-style, full-site-editin
 
 :not(pre) > code {
 	background-color: color-mix(in srgb, currentColor 10%, transparent);
-	font-family: monospace;
+	font-family: var(--wp--preset--font-family--monospace);
 	font-size: 0.875em;
 	overflow-wrap: anywhere;
 	padding: 2px 4px;
