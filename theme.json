@@ -36,6 +36,11 @@
 			"defaultSpacingSizes": false,
 			"spacingSizes": [
 				{
+					"name": "10",
+					"size": "10px",
+					"slug": "10"
+				},
+				{
 					"name": "20",
 					"size": "20px",
 					"slug": "20"

@@ -10,7 +10,7 @@
 	<!-- wp:post-template -->
 		<!-- wp:group {"tagName":"article","layout":{"type":"default"}} -->
 		<article class="wp-block-group">
-			<!-- wp:group {"tagName":"header","style":{"spacing":{"blockGap":"10px"}},"layout":{"type":"constrained"}} -->
+			<!-- wp:group {"tagName":"header","style":{"spacing":{"blockGap":"var:preset|spacing|10"}},"layout":{"type":"constrained"}} -->
 			<header class="wp-block-group">
 				<!-- wp:post-title {"level":2,"isLink":true,"fontSize":"large"} /-->
 				<!-- wp:pattern {"slug":"prequel/post-meta"} /-->
