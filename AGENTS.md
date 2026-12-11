@@ -46,7 +46,9 @@ Read only what the current task requires.
 
 Slugs name roles, not values. A dark palette swaps the values; the slugs stay the same.
 
-Components derive secondary colors from `currentColor` (borders, rules, the inline code background) so they adapt to any palette or section color. Prefer this to adding neutral tokens.
+Components derive secondary colors from `currentColor` (borders, rules, the inline code background) so they adapt to the surrounding color context. Prefer this to adding neutral tokens.
+
+When adapting the palette, verify sufficient contrast between foreground and background colors, including interactive elements and focus indicators. Semantic color roles do not guarantee accessible combinations. Preserve the roles while establishing values appropriate to the project.
 
 ### Typography
 
