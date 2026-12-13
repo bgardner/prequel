@@ -63,8 +63,9 @@ When adapting the palette, verify sufficient contrast between foreground and bac
 - `system-font` — body and headings. `monospace` — code.
 - Font sizes run `x-small` (14px) to `xxx-large` (48px). Sizes from `medium` up are fluid between the content and wide widths.
 - Headings map to sizes in `styles.elements`. `xxx-large` is the display size, above `h1`.
-- Prequel bundles no fonts. When a design requires them, place font files in `assets/fonts/` and register them with `fontFace` in `theme.json`.
-- Use WOFF2. Prefer a variable font, or include only the weights and styles in use.
+- Prequel bundles no fonts. When a design requires them, source them from Google Fonts, convert the variable TTF to WOFF2 with fonttools, place the files in `assets/fonts/`, and register them with `fontFace` in `theme.json`.
+- Do not load fonts from Google's servers or install them through the Font Library, which stores them outside the theme.
+- Prefer a variable font, registered with a single `fontFace` entry per style using its weight range, such as `"fontWeight": "100 900"`. When no variable version exists, include only the weights and styles in use.
 - Add a family as a new token named for its role, such as `heading` or `body`, and keep `system-font` as the fallback in the stack.
 - Use fonts whose licenses are GPL-compatible, such as the SIL Open Font License, and record them in `readme.txt`.
 
