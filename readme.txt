@@ -21,7 +21,7 @@ Prequel includes an AGENTS.md file that explains to coding agents how the theme 
 
 Fork Prequel and adapt it to how you work, then point your AI assistant to your copy:
 
-"Design a website as an HTML mockup using this theme as the base: https://github.com/bgardner/prequel. Read AGENTS.md first, use the theme's design tokens in the mockup, then build the theme from it."
+"Design a website for [your project and creative brief] as an HTML mockup using this theme as the base: https://github.com/bgardner/prequel. Read AGENTS.md first, adapt the theme's design tokens to an original creative direction, then build the theme from it."
 
 Replace the URL with your fork's to use your own conventions. A mockup built with the theme's tokens maps directly to theme.json, templates, and patterns.
 

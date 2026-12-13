@@ -35,6 +35,14 @@ Read only what the current task requires.
 - **Preserve intentional normalization.** Some declarations explicitly override WordPress core defaults. Do not remove apparently redundant styles without verifying their effect.
 - **Maintain editor and frontend parity.** Changes should work consistently in both environments.
 
+## Creative direction
+
+Prequel's tokens are starting values, not limits. Establish a distinct creative direction for each project before designing individual sections, treating typography, scale, composition, density, color, imagery, and rhythm as one system.
+
+Change token values to serve that direction. Display type may be far larger than the default `xxx-large`, spacing may be more generous, and layout widths may change. Preserve token names, accessibility, and native WordPress compatibility as values change.
+
+Avoid generic compositions, such as interchangeable hero sections and repetitive card grids, and decoration that does not contribute to the project's identity.
+
 ## Design tokens
 
 `theme.json` defines the values. These rules define how to use and extend them.
@@ -62,7 +70,7 @@ When adapting the palette, verify sufficient contrast between foreground and bac
 
 - `system-font` — body and headings. `monospace` — code.
 - Font sizes run `x-small` (14px) to `xxx-large` (48px). Sizes from `medium` up are fluid between the content and wide widths.
-- Headings map to sizes in `styles.elements`. `xxx-large` is the display size, above `h1`.
+- Headings map to sizes in `styles.elements`. `xxx-large` is the display size, above `h1`. Raise its range when a design calls for larger display type.
 - Prequel bundles no fonts. When a design requires them, source them from Google Fonts, convert the variable TTF to WOFF2 with fonttools, place the files in `assets/fonts/`, and register them with `fontFace` in `theme.json`.
 - Do not load fonts from Google's servers or install them through the Font Library, which stores them outside the theme.
 - Prefer a variable font, registered with a single `fontFace` entry per style using its weight range, such as `"fontWeight": "100 900"`. When no variable version exists, include only the weights and styles in use.
@@ -99,16 +107,19 @@ When adapting the palette, verify sufficient contrast between foreground and bac
 - Use `Inserter: no` for internal patterns and native categories for insertable patterns.
 - Remove unnecessary editor-generated metadata, identifiers, custom classes, and wrapper elements.
 - Keep serialized block attributes and their corresponding HTML consistent.
+- The header and navigation overlay each contain a Navigation block. When assigning a menu, assign the same one to both.
 
 ## Design handoff
 
-Designs created outside WordPress, such as HTML mockups, should translate directly into the theme.
+Designs created outside WordPress, such as HTML mockups, should translate directly into the theme. The mockup is the visual reference: the finished theme preserves its typography, spacing, proportions, hierarchy, and responsive behavior.
 
-- Mockups use the same tokens as `theme.json`, expressed as WordPress preset custom properties: `--wp--preset--color--{slug}`, `--wp--preset--font-size--{slug}`, `--wp--preset--spacing--{slug}`, and `--wp--preset--font-family--{slug}`.
+- Establish the project's tokens first, then define them in the mockup as WordPress preset custom properties: `--wp--preset--color--{slug}`, `--wp--preset--font-size--{slug}`, `--wp--preset--spacing--{slug}`, and `--wp--preset--font-family--{slug}`. Use them consistently.
+- Reproduce fluid font sizes with `clamp()`, interpolating between each preset's minimum and maximum across the fluid viewport range. For `xxx-large`: `clamp(36px, calc(36px + 12 * (100vw - 640px) / 640), 48px)`. Do not substitute a preset's maximum size for its fluid behavior.
 - Mockups use the same layout widths and root padding: `contentSize`, `wideSize`, and `spacing--30` at the viewport edges.
 - Every element in a mockup should correspond to a core block or a composition of core blocks. Identify elements without a native equivalent before building.
-- A value introduced by the design becomes a token in `theme.json` before it is used in templates or patterns.
-- Design and verify at narrow and wide viewports. Fluid tokens resolve differently between them.
+- A reusable value introduced by the design becomes a token in `theme.json` before it is used in templates or patterns. Component internals may remain literal, as described in Literal values.
+- Design for the available space rather than specific devices, using wrapping, intrinsic layouts, and native responsive behavior. Add custom breakpoints only when native blocks cannot produce the required behavior.
+- Verify the mockup, and then the theme, at 390px, 768px, and 1440px: navigation, column stacking, image cropping, heading line breaks, and horizontal overflow. Compare the theme with the mockup at the same widths.
 
 ### Sections
 
@@ -121,6 +132,14 @@ Designed pages are composed of stacked sections, typically using the Full Width 
 - Content within a section uses the content width by default. Use `align: wide` for grids, columns, and media that extend beyond it.
 - The Full Width template omits the page title. The first section is responsible for the page's `h1`.
 - Build repeatable sections as insertable patterns in the appropriate native category.
+
+### Pages
+
+- Keep page content editable in the block editor. Designed pages use the Full Width template, and their content lives in the page, never hardcoded into shared templates.
+- Provide each designed page's content as a pattern, so the page can be recreated from the theme. Create the page from that pattern rather than building its content only in the database.
+- For a designed homepage, create a page with the Full Width template and set it as the homepage in Reading settings. If the site has a blog, create a posts page and assign it there as well.
+- Do not add `front-page.html` unless the project requires a dedicated front-page template.
+- When the site cannot be configured directly, document the pages, template assignments, and Reading settings needed to reproduce the design.
 
 ## Coding conventions
 
@@ -148,7 +167,7 @@ When creating a new theme from Prequel:
 2. Replace the text domain, PHP function prefixes, stylesheet handle, pattern namespace, and corresponding references.
 3. Establish the new design system in `theme.json` and update the Design tokens section to match, before styling individual compositions.
 4. Adapt templates and patterns to the project's creative and functional requirements.
-5. Update the screenshot, documentation, attribution, and this file.
+5. Update the screenshot, documentation, attribution, and this file. Replace the footer's Prequel credit with project-appropriate content.
 6. Preserve applicable copyright notices and GPL licensing obligations.
 
 Do not retain Prequel's default visual identity when the project calls for something different.
