@@ -69,7 +69,7 @@ When adapting the palette, verify sufficient contrast between foreground and bac
 ### Typography
 
 - `system-font` — body and headings. `monospace` — code.
-- Font sizes run `x-small` (14px) to `xxx-large` (48px). Sizes from `medium` up are fluid between the content and wide widths.
+- Font sizes run `xx-small` (12px) to `xxx-large` (48px). Sizes from `medium` up are fluid between the content and wide widths.
 - Headings map to sizes in `styles.elements`. `xxx-large` is the display size, above `h1`. Raise its range when a design calls for larger display type.
 - Prequel bundles no fonts. When a design requires them, source them from Google Fonts, convert the variable TTF to WOFF2 with fonttools, place the files in `assets/fonts/`, and register them with `fontFace` in `theme.json`.
 - Do not load fonts from Google's servers or install them through the Font Library, which stores them outside the theme.

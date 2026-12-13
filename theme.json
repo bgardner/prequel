@@ -116,6 +116,12 @@
 			"fontSizes": [
 				{
 					"fluid": false,
+					"name": "xxSmall",
+					"size": "12px",
+					"slug": "xx-small"
+				},
+				{
+					"fluid": false,
 					"name": "xSmall",
 					"size": "14px",
 					"slug": "x-small"
