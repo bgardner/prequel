@@ -197,12 +197,21 @@
 							"style": "solid",
 							"width": "1px"
 						},
+						"color": {
+							"text": "var(--wp--preset--color--accent)"
+						},
 						"spacing": {
 							"padding": {
 								"top": "12px",
 								"right": "24px",
 								"bottom": "12px",
 								"left": "24px"
+							}
+						},
+						":hover": {
+							"color": {
+								"background": "var(--wp--preset--color--accent)",
+								"text": "var(--wp--preset--color--base)"
 							}
 						}
 					}
@@ -340,6 +349,12 @@
 						"offset": "2px",
 						"style": "solid",
 						"width": "2px"
+					}
+				},
+				":hover": {
+					"color": {
+						"background": "transparent",
+						"text": "var(--wp--preset--color--accent)"
 					}
 				}
 			},
