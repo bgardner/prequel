@@ -39,7 +39,7 @@ Read only what the current task requires.
 
 Prequel's tokens are starting values, not limits. Establish a distinct creative direction for each project before designing individual sections, treating typography, scale, composition, density, color, imagery, and rhythm as one system.
 
-Change token values to serve that direction. Display type may be far larger than the default `xxx-large`, spacing may be more generous, and layout widths may change. Preserve token names, accessibility, and native WordPress compatibility as values change.
+Change token values to serve that direction. Display type may be far larger than the default `xxx-large`, spacing may be more generous, and layout widths may change. Preserve semantic naming conventions, accessibility, and native WordPress compatibility as the design evolves.
 
 Avoid generic compositions, such as interchangeable hero sections and repetitive card grids, and decoration that does not contribute to the project's identity.
 
