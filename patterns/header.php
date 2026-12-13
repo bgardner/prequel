@@ -11,7 +11,7 @@
 	<!-- wp:group {"align":"wide","layout":{"type":"flex","justifyContent":"space-between","verticalAlignment":"center"}} -->
 	<div class="wp-block-group alignwide">
 		<!-- wp:site-title {"level":0} /-->
-		<!-- wp:navigation {"layout":{"type":"flex"}} /-->
+		<!-- wp:navigation {"overlay":"navigation-overlay","layout":{"type":"flex"}} /-->
 	</div>
 	<!-- /wp:group -->
 </div>
