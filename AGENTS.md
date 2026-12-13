@@ -42,6 +42,7 @@ Read only what the current task requires.
 ### Color
 
 - `base` — page background.
+- `surface` — secondary background: cards, callouts, panels.
 - `contrast` — primary text and foreground.
 - `accent` — interactive elements: links, buttons, focus indicators.
 
@@ -49,9 +50,9 @@ Slugs name roles, not values. A dark palette swaps the values; the slugs stay th
 
 Components derive secondary colors from `currentColor` (borders, rules, the inline code background) so they adapt to the surrounding color context. Prefer this to adding neutral tokens.
 
-- Add a color role only when `currentColor` cannot express the need, typically a secondary background for sections or cards.
-- Name new roles by function, not value: `surface` for a secondary background, for example, not `light-gray`.
-- Verify each new role against `contrast` and `accent` wherever they will be combined.
+- Add a color role only when the existing roles and `currentColor` cannot express the need.
+- Name new roles by function, not value: `muted` for secondary text, for example, not `gray`.
+- Verify each new role against the backgrounds and foregrounds it will be combined with.
 
 When adapting the palette, verify sufficient contrast between foreground and background colors, including interactive elements and focus indicators. Semantic color roles do not guarantee accessible combinations. Preserve the roles while establishing values appropriate to the project.
 
@@ -113,6 +114,7 @@ Designed pages are composed of stacked sections, typically using the Full Width 
 - A section is a full-width group (`align: full`) with constrained layout, using `tagName: section` where the content forms a distinct region.
 - Set the section's top margin to `0` so adjacent sections meet without a block gap. This keeps alternating backgrounds continuous.
 - Apply vertical padding with spacing presets. `80` is the default; use `100` for hero or emphasis sections and `60` for compact ones.
+- Use `surface` for secondary section backgrounds. When a section uses another background color, verify that nested links, buttons, and focus indicators remain legible, and adjust them on the section rather than on individual blocks.
 - Content within a section uses the content width by default. Use `align: wide` for grids, columns, and media that extend beyond it.
 - The Full Width template omits the page title. The first section is responsible for the page's `h1`.
 - Build repeatable sections as insertable patterns in the appropriate native category.
