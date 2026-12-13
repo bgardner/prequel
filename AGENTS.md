@@ -24,6 +24,7 @@ Read only what the current task requires.
 - **Building templates:** Read the relevant template and its referenced patterns and template parts.
 - **Creating patterns:** Review existing patterns for structural, formatting, and localization conventions.
 - **Adding functionality:** Read `functions.php` and determine whether native WordPress functionality already addresses the requirement.
+- **Translating a design:** Read the Design tokens and Design handoff sections, then the Full Width template.
 
 ## Architectural decisions
 
@@ -48,6 +49,10 @@ Slugs name roles, not values. A dark palette swaps the values; the slugs stay th
 
 Components derive secondary colors from `currentColor` (borders, rules, the inline code background) so they adapt to the surrounding color context. Prefer this to adding neutral tokens.
 
+- Add a color role only when `currentColor` cannot express the need, typically a secondary background for sections or cards.
+- Name new roles by function, not value: `surface` for a secondary background, for example, not `light-gray`.
+- Verify each new role against `contrast` and `accent` wherever they will be combined.
+
 When adapting the palette, verify sufficient contrast between foreground and background colors, including interactive elements and focus indicators. Semantic color roles do not guarantee accessible combinations. Preserve the roles while establishing values appropriate to the project.
 
 ### Typography
@@ -55,6 +60,10 @@ When adapting the palette, verify sufficient contrast between foreground and bac
 - `system-font` — body and headings. `monospace` — code.
 - Font sizes run `x-small` (14px) to `xxx-large` (48px). Sizes from `medium` up are fluid between the content and wide widths.
 - Headings map to sizes in `styles.elements`. `xxx-large` is the display size, above `h1`.
+- Prequel bundles no fonts. When a design requires them, place font files in `assets/fonts/` and register them with `fontFace` in `theme.json`.
+- Use WOFF2. Prefer a variable font, or include only the weights and styles in use.
+- Add a family as a new token named for its role, such as `heading` or `body`, and keep `system-font` as the fallback in the stack.
+- Use fonts whose licenses are GPL-compatible, such as the SIL Open Font License, and record them in `readme.txt`.
 
 ### Spacing
 
@@ -86,6 +95,27 @@ When adapting the palette, verify sufficient contrast between foreground and bac
 - Use `Inserter: no` for internal patterns and native categories for insertable patterns.
 - Remove unnecessary editor-generated metadata, identifiers, custom classes, and wrapper elements.
 - Keep serialized block attributes and their corresponding HTML consistent.
+
+## Design handoff
+
+Designs created outside WordPress, such as HTML mockups, should translate directly into the theme.
+
+- Mockups use the same tokens as `theme.json`, expressed as WordPress preset custom properties: `--wp--preset--color--{slug}`, `--wp--preset--font-size--{slug}`, `--wp--preset--spacing--{slug}`, and `--wp--preset--font-family--{slug}`.
+- Mockups use the same layout widths and root padding: `contentSize`, `wideSize`, and `spacing--30` at the viewport edges.
+- Every element in a mockup should correspond to a core block or a composition of core blocks. Identify elements without a native equivalent before building.
+- A value introduced by the design becomes a token in `theme.json` before it is used in templates or patterns.
+- Design and verify at narrow and wide viewports. Fluid tokens resolve differently between them.
+
+### Sections
+
+Designed pages are composed of stacked sections, typically using the Full Width template.
+
+- A section is a full-width group (`align: full`) with constrained layout, using `tagName: section` where the content forms a distinct region.
+- Set the section's top margin to `0` so adjacent sections meet without a block gap. This keeps alternating backgrounds continuous.
+- Apply vertical padding with spacing presets. `80` is the default; use `100` for hero or emphasis sections and `60` for compact ones.
+- Content within a section uses the content width by default. Use `align: wide` for grids, columns, and media that extend beyond it.
+- The Full Width template omits the page title. The first section is responsible for the page's `h1`.
+- Build repeatable sections as insertable patterns in the appropriate native category.
 
 ## Coding conventions
 
