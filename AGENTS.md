@@ -9,7 +9,7 @@ Prequel provides a foundation, not a prescribed aesthetic. Preserve the quality 
 All theme files are served as they exist in the directory. There is no build process or generated code.
 
 - `templates/*.html` — Block templates that establish document structure.
-- `parts/*.html` — Header and footer template parts that reference their corresponding patterns.
+- `parts/*.html` — Header, footer, and navigation overlay template parts that reference their corresponding patterns.
 - `patterns/*.php` — Reusable block markup and translatable content.
 - `theme.json` — Design tokens, global settings, and block and element styles.
 - `style.css` — Theme metadata and CSS that cannot be appropriately expressed in `theme.json`.
