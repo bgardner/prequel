@@ -28,7 +28,7 @@
 	<!-- /wp:query-pagination -->
 	<!-- wp:query-no-results -->
 		<!-- wp:paragraph -->
-		<p><?php esc_html_e( 'No posts found.', 'prequel' ); ?></p>
+		<p><?php esc_html_e( 'No results found.', 'prequel' ); ?></p>
 		<!-- /wp:paragraph -->
 	<!-- /wp:query-no-results -->
 </div>
