@@ -54,6 +54,8 @@ Components derive secondary colors from `currentColor` (borders, rules, the inli
 - Name new roles by function, not value: `muted` for secondary text, for example, not `gray`.
 - Verify each new role against the backgrounds and foregrounds it will be combined with.
 
+When a design has more than one brand color, `accent` remains the color for interactive elements. Add others as `accent-2` and `accent-3` for non-interactive emphasis, such as section backgrounds, highlights, and decorative details. Using a brand color for links or buttons means assigning it to `accent`, not adding a role.
+
 When adapting the palette, verify sufficient contrast between foreground and background colors, including interactive elements and focus indicators. Semantic color roles do not guarantee accessible combinations. Preserve the roles while establishing values appropriate to the project.
 
 ### Typography
