@@ -15,6 +15,16 @@ Built entirely on native WordPress functionality, Prequel provides a minimal fou
 
 No frameworks, bundled fonts, or unnecessary dependencies.
 
+== Using Prequel with AI ==
+
+Prequel includes an AGENTS.md file that explains to coding agents how the theme is structured, how to use its design tokens, and how to turn an HTML mockup into templates and patterns.
+
+Fork Prequel and adapt it to how you work, then point your AI assistant to your copy:
+
+"Design a website as an HTML mockup using this theme as the base: https://github.com/bgardner/prequel. Read AGENTS.md first, use the theme's design tokens in the mockup, then build the theme from it."
+
+Replace the URL with your fork's to use your own conventions. A mockup built with the theme's tokens maps directly to theme.json, templates, and patterns.
+
 == Changelog ==
 
 = 0.1 =
