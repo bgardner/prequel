@@ -24,3 +24,8 @@ Tags: block-patterns, custom-colors, editor-style, full-site-editing, full-width
 	overflow-wrap: anywhere;
 	padding: 2px 4px;
 }
+
+pre.wp-block-code code {
+	white-space: pre;
+	width: max-content;
+}
