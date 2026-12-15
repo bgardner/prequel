@@ -74,7 +74,8 @@ When adapting the palette, verify sufficient contrast between foreground and bac
 - Prequel bundles no fonts. When a design requires them, source them from Google Fonts, convert the variable TTF to WOFF2 with fonttools, place the files in `assets/fonts/`, and register them with `fontFace` in `theme.json`.
 - Do not load fonts from Google's servers or install them through the Font Library, which stores them outside the theme.
 - Prefer a variable font, registered with a single `fontFace` entry per style using its weight range, such as `"fontWeight": "100 900"`. When no variable version exists, include only the weights and styles in use.
-- Add a family as a new token named for its role, such as `heading` or `body`, and keep `system-font` as the fallback in the stack.
+- Add a family as a new token named for its role, ending its stack with a generic family that matches it, such as `sans-serif` or `serif`.
+- A single typeface is `body`. When a design requires a second, name it `display`: a role describes how the font is used, not a single element, so `display` covers headings, quotes, and other expressive text. Set `name` to the font's actual name. Remove the `system-font` token once no style uses it, and update its references.
 - Use fonts whose licenses are GPL-compatible, such as the SIL Open Font License, and record them in `readme.txt`.
 
 ### Spacing
